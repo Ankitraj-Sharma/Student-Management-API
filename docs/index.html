@@ -11,14 +11,7 @@
         <header>
             <div class="header-top">
                 <div>
-                    <h1>Student Management REST API
-                        <span class="badge-tag">ASP.NET Core 9.0</span>
-                        <span class="badge-tag">Middleware Active</span>
-                    </h1>
-                    <div class="student-tag">
-                        <strong>Practical 10:</strong> Build Student Management REST API using ASP.NET Core (Middleware, API, Project Structure) | 
-                        <strong>Student:</strong> ANKIT RAJ SHARMA (92400103142) | 5EC1 - Batch A
-                    </div>
+                    <h1>Student Management Dashboard</h1>
                 </div>
                 <div>
                     <button class="btn" onclick="openAddModal()">+ Add New Student</button>
@@ -83,7 +76,7 @@
 
         <!-- GridView / Data Table -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <h2>Enrolled Students (GET /api/students)</h2>
+            <h2>Enrolled Students</h2>
             <span id="recordCountLabel" style="font-size: 13px; color: #64748b;">Showing 0 students</span>
         </div>
 
@@ -106,37 +99,8 @@
             </tbody>
         </table>
 
-        <!-- Live Middleware & Request Logging Console -->
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3>Live Middleware Request &amp; Response Console (RequestLoggingMiddleware)</h3>
-            <button class="btn btn-secondary btn-sm" onclick="clearConsole()">Clear Logs</button>
-        </div>
-        <p style="font-size: 12px; color: #64748b; margin-top: 2px;">
-            Captures HTTP Method, Path, Response Status Code, and Request Duration measured by the custom ASP.NET Core Middleware pipeline.
-        </p>
-        <div class="console-box" id="middlewareConsole">
-            <div class="console-entry">[SYSTEM] Initializing ASP.NET Core HTTP Request Pipeline...</div>
-            <div class="console-entry">[MIDDLEWARE] GlobalExceptionMiddleware registered in pipeline (catches 409, 400, 500).</div>
-            <div class="console-entry">[MIDDLEWARE] RequestLoggingMiddleware registered in pipeline (injects X-Response-Time-ms).</div>
-        </div>
-
-        <!-- REST API Reference Section -->
-        <h3>ASP.NET Core REST API Endpoints Specification</h3>
-        <div class="endpoint-list" style="margin-top: 8px;">
-            <ul>
-                <li><span class="pill-get">GET</span> <code>/api/students</code> - Retrieve all students (Supports <code>search</code>, <code>department</code>, <code>semester</code> query filters).</li>
-                <li><span class="pill-get">GET</span> <code>/api/students/{id}</code> - Retrieve single student by ID (Returns <code>200 OK</code> or <code>404 Not Found</code>).</li>
-                <li><span class="pill-get">GET</span> <code>/api/students/enrollment/{enrollmentNo}</code> - Retrieve student by unique enrollment number.</li>
-                <li><span class="pill-get">GET</span> <code>/api/students/statistics</code> - Returns aggregate statistics and department breakdown.</li>
-                <li><span class="pill-post">POST</span> <code>/api/students</code> - Create student with payload validation (Returns <code>201 Created</code> &amp; Location header).</li>
-                <li><span class="pill-put">PUT</span> <code>/api/students/{id}</code> - Update existing student record with validation (Returns <code>200 OK</code>).</li>
-                <li><span class="pill-delete">DELETE</span> <code>/api/students/{id}</code> - Remove student record (Returns <code>204 No Content</code>).</li>
-            </ul>
-        </div>
-
         <footer>
-            <p>Practical 10 - Build Student Management REST API using ASP.NET Core (Middleware, API, Project Structure) | 
-            <strong>Ankit Raj Sharma (92400103142)</strong> - 5EC1 Batch A</p>
+            <p>&copy; 2026 Student Management System. All rights reserved.</p>
         </footer>
     </div>
 
@@ -398,25 +362,7 @@
         }
 
         function logMiddleware(method, path, status, ms) {
-            const consoleBox = document.getElementById("middlewareConsole");
-            const entry = document.createElement("div");
-            entry.className = "console-entry";
-            
-            const time = new Date().toLocaleTimeString();
-            let statusClass = "status-200";
-            if (status === 201) statusClass = "status-201";
-            else if (status === 204) statusClass = "status-200";
-            else if (status === 400 || status === 409) statusClass = "status-400";
-            else if (status === 404) statusClass = "status-404";
-            else if (status >= 500) statusClass = "status-500";
-
-            entry.innerHTML = `[${time}] <span class="pill-${method.toLowerCase()}">${method}</span> ${path} -> <span class="${statusClass}">HTTP ${status}</span> (Elapsed: ${ms}ms) [Header: X-Response-Time-ms=${ms}]`;
-            consoleBox.appendChild(entry);
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-        }
-
-        function clearConsole() {
-            document.getElementById("middlewareConsole").innerHTML = `<div class="console-entry">[SYSTEM] Console cleared. Listening for API pipeline events...</div>`;
+            console.log(`[MIDDLEWARE] ${method} ${path} -> HTTP ${status} (${ms}ms)`);
         }
 
         function escapeHtml(text) {
